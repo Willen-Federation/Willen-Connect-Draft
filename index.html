@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Willen Connect ｜ 障がい者向け自立生活支援プラットフォーム開発事業</title>
+<meta name="description" content="特定非営利活動法人Willenによる、障がい者向け自立生活支援プラットフォーム『Willen Connect』開発事業の計画。令和8年度 共同募金 第一次全都配分（Ａ配分）申請。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#0e2a44; --navy2:#143a5e; --teal:#16a3a3; --teal-d:#0f7d7d;
+    --cyan:#3fc6c6; --ink:#1c2b38; --muted:#5d6f7e; --line:#e2e9f0;
+    --bg:#f6f9fc; --card:#ffffff; --warm:#f5a623; --soft:#eef5fb;
+    --shadow:0 10px 30px rgba(14,42,68,.08); --shadow-s:0 4px 14px rgba(14,42,68,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;-webkit-font-smoothing:antialiased}
+  .en{font-family:"Montserrat",sans-serif;letter-spacing:.18em}
+  a{color:var(--teal-d);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* ---------- nav ---------- */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--navy);font-size:18px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--cyan))}
+  .nav-links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);font-size:13.5px;font-weight:500;padding:7px 11px;border-radius:8px;transition:.2s}
+  .nav-links a:hover{color:var(--navy);background:var(--soft)}
+  .nav-links a.ext{color:var(--teal-d);font-weight:700}
+  .nav-links a.ext::after{content:" ↗";font-size:11px}
+  .menu-btn{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--teal-d) 130%);color:#fff;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(63,198,198,.25),transparent 45%);pointer-events:none}
+  .hero-in{max-width:1080px;margin:0 auto;padding:74px 22px 70px;position:relative;z-index:1}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 15px;border-radius:30px;font-size:13px;font-weight:600;margin-bottom:24px}
+  .hero h1{font-size:clamp(34px,6vw,60px);font-weight:900;line-height:1.12;letter-spacing:.01em}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--cyan),#bff5f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero .lead{margin-top:18px;font-size:clamp(16px,2.3vw,20px);font-weight:500;color:#dCEaf3;max-width:760px}
+  .hero .sub{margin-top:10px;color:#9fc0d6;font-size:15px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .hero-meta .m{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 18px}
+  .hero-meta .m b{display:block;font-size:21px;font-weight:800;color:#fff}
+  .hero-meta .m span{font-size:12px;color:#9fc0d6}
+  .hero-cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:11px;font-weight:700;font-size:15px;transition:.2s}
+  .btn-p{background:linear-gradient(135deg,var(--teal),var(--cyan));color:#06363a;box-shadow:0 8px 20px rgba(22,163,163,.4)}
+  .btn-p:hover{transform:translateY(-2px)}
+  .btn-o{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+  .btn-o:hover{background:rgba(255,255,255,.1)}
+
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  section:nth-of-type(even){background:var(--card)}
+  .label{font-size:12.5px;font-weight:700;color:var(--teal-d);letter-spacing:.2em;margin-bottom:10px}
+  .htitle{font-size:clamp(25px,4vw,34px);font-weight:900;color:var(--navy);margin-bottom:8px}
+  .htitle .pt{color:var(--teal)}
+  .intro{color:var(--muted);max-width:820px;margin-bottom:30px;font-size:15.5px}
+
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow-s);transition:.25s}
+  section:nth-of-type(even) .card{background:var(--bg)}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card .ico{font-size:30px;margin-bottom:12px;display:block}
+  .card .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--cyan));color:#fff;font-weight:800;margin-bottom:12px}
+  .card h3{font-size:17.5px;font-weight:800;color:var(--navy);margin-bottom:8px}
+  .card p{font-size:14px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--teal-d);background:var(--soft);padding:3px 10px;border-radius:20px;margin-top:12px}
+
+  /* figure */
+  .figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-s);text-align:center}
+  section:nth-of-type(even) .figure{background:var(--bg)}
+  .figure img{width:100%;height:auto;border-radius:8px}
+  .figure figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+
+  /* table */
+  .tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow-s)}
+  table{width:100%;border-collapse:collapse;background:var(--card);min-width:520px}
+  th,td{padding:12px 14px;text-align:left;font-size:14px;border-bottom:1px solid var(--line)}
+  thead th{background:var(--navy);color:#fff;font-weight:700;font-size:13px;letter-spacing:.03em}
+  tbody tr:nth-child(even){background:var(--soft)}
+  td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+  td.c,th.c{text-align:center}
+  tr.total td{background:#fff6e3;font-weight:800;color:var(--navy);border-top:2px solid var(--warm)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+  /* effects list */
+  .eff{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .eff .e-num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+  .eff h4{font-size:16px;color:var(--navy);margin-bottom:3px}
+  .eff p{font-size:14px;color:var(--muted)}
+
+  /* org cross-link band */
+  .band{background:linear-gradient(135deg,var(--navy),var(--teal-d));color:#fff;border-radius:20px;padding:40px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .band .b-txt{flex:1;min-width:280px}
+  .band .label{color:var(--cyan)}
+  .band h3{font-size:24px;font-weight:900;margin-bottom:10px}
+  .band p{color:#cfe3ef;font-size:15px;margin-bottom:6px}
+  .band .b-stats{display:flex;gap:22px;margin:18px 0 4px;flex-wrap:wrap}
+  .band .b-stats b{display:block;font-size:24px;font-weight:800;color:var(--cyan)}
+  .band .b-stats span{font-size:12px;color:#a9c8dc}
+
+  footer{background:var(--navy);color:#cfe0ec;padding:46px 0 30px}
+  footer .f-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:26px}
+  footer h4{color:#fff;font-size:16px;margin-bottom:6px}
+  footer .f-links a{display:block;color:#a9c8dc;font-size:14px;padding:3px 0}
+  footer .f-links a:hover{color:var(--cyan)}
+  footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:12.5px;color:#88a9c0;text-align:center}
+
+  @media(max-width:860px){
+    .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:1fr}
+  }
+  @media(max-width:680px){
+    .nav-links{display:none} .g2,.g4{grid-template-columns:1fr}
+    .band{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><span class="dot"></span>Willen&nbsp;Connect</a>
+    <nav class="nav-links">
+      <a href="#overview">概要</a>
+      <a href="#challenge">課題</a>
+      <a href="#features">機能</a>
+      <a href="#system">構成</a>
+      <a href="#schedule">スケジュール</a>
+      <a href="#budget">事業費</a>
+      <a href="#effect">効果</a>
+      <a class="ext" href="https://about-willen.netlify.app" target="_blank" rel="noopener">法人について</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="hero-in">
+    <span class="pill">🎗 令和8年度 共同募金 第一次全都配分（Ａ配分）申請事業</span>
+    <h1>情報の力で、<br><span class="grad">自分らしい地域生活</span>を。</h1>
+    <p class="lead">障がいのある当事者・家族・支援者を一つにつなぐ、フルアクセシビリティ対応の自立生活支援プラットフォーム「Willen Connect（仮称）」開発事業。</p>
+    <p class="sub">特定非営利活動法人 Willen ／ 実施期間：令和8年9月〜令和10年3月（全19ヶ月）</p>
+    <div class="hero-meta">
+      <div class="m"><b>4機能</b><span>横断検索・情報共有・ナビシート・緊急通知</span></div>
+      <div class="m"><b>WCAG 2.2 AA</b><span>フルアクセシビリティ対応</span></div>
+      <div class="m"><b>3,000名</b><span>3年後の想定利用者数</span></div>
+      <div class="m"><b>¥4,000,000</b><span>総事業費（申請額 ¥3,000,000）</span></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-p" href="#features">事業内容を見る</a>
+      <a class="btn btn-o" href="https://about-willen.netlify.app" target="_blank" rel="noopener">運営法人 Willen について ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="wrap">
+    <div class="label en">OVERVIEW</div>
+    <h2 class="htitle">事業の概要<span class="pt">。</span></h2>
+    <p class="intro">地域に分散する福祉サービス・地域資源の情報を横断的に検索でき、当事者の同意を前提に支援者間で情報を安全に共有し、一人ひとりに応じた「ナビゲーションシート」を作成できる統合プラットフォームを、すべての人が自ら情報を扱える設計で構築します。当法人の理念「情報でより多くのことを達成できるようにする」を、障がい者福祉の現場に応用する公益事業です。</p>
+    <div class="grid g4">
+      <div class="card"><span class="ico">🔎</span><h3>① 横断検索</h3><p>移動・就労・相談支援・ピアサポート等、分断された地域資源を一元的に検索。</p></div>
+      <div class="card"><span class="ico">🔐</span><h3>② 情報共有</h3><p>本人同意のもと、支援者間で支援履歴をクローズドに共有し「制度の狭間」を防止。</p></div>
+      <div class="card"><span class="ico">🗂️</span><h3>③ ナビシート</h3><p>本人の特性・配慮事項・希望する支援を可視化し、関係者間の共通理解を支える。</p></div>
+      <div class="card"><span class="ico">🚨</span><h3>④ 緊急通知</h3><p>体調急変や災害時に支援者・家族へ自動通知し、孤立や対応の遅れを防ぐ。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGE -->
+<section id="challenge">
+  <div class="wrap">
+    <div class="label en">CHALLENGES</div>
+    <h2 class="htitle">現状と課題<span class="pt">。</span></h2>
+    <p class="intro">東京都内の障がい者（身体・知的・精神・発達）は約60万人を超え、地域での自立生活を望む当事者・家族は年々増加しています。一方で、必要な情報・支援サービスへのアクセスは依然として分断されており、4つの構造的課題が顕在化しています。</p>
+    <div class="grid g2">
+      <div class="card"><span class="num">1</span><h3>情報の分断</h3><p>福祉サービス・行政窓口・地域資源の情報が事業者ごと・自治体ごとに分散し、必要な支援を網羅的に把握することが極めて困難。</p></div>
+      <div class="card"><span class="num">2</span><h3>支援者間連携の基盤不在</h3><p>支援者間で利用者情報・支援履歴を安全に共有する基盤が未整備で、支援の重複・抜け漏れ・「制度の狭間」が生じている。</p></div>
+      <div class="card"><span class="num">3</span><h3>当事者の孤立</h3><p>同じ課題を抱える当事者同士のピアな繋がりの場が地理的・心理的に限定され、孤立を深める一因となっている。</p></div>
+      <div class="card"><span class="num">4</span><h3>アクセシビリティの欠如</h3><p>既存サイトの多くは音声読み上げ・やさしい日本語・ピクトグラム対応が不十分で、本人が自ら意思決定する基盤になっていない。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="label en">FEATURES</div>
+    <h2 class="htitle">4つの機能<span class="pt">。</span></h2>
+    <p class="intro">各機能は課題①〜④に1対1で対応し、当事者・家族・支援者へのヒアリングを起点に要件を定め、試験運用を通じて改善します。</p>
+    <div class="grid g2">
+      <div class="card"><span class="ico">🔎</span><h3>福祉サービス・地域資源の横断検索</h3><p>地域・障がい種別・目的から横断検索。分散情報を構造化し、やさしい日本語とピクトグラムで知的障がいのある方も直感的に利用可能。</p><span class="tag">課題① 情報の分断</span></div>
+      <div class="card"><span class="ico">🔐</span><h3>当事者・家族・支援者をつなぐ情報共有</h3><p>本人の明示的同意を前提に支援履歴をクローズド共有。役割ごとのアクセス権限制御で、必要な人だけが必要な情報を閲覧。</p><span class="tag">課題② 連携基盤</span></div>
+      <div class="card"><span class="ico">🗂️</span><h3>ナビゲーションシート作成（中核）</h3><p>本人主体で特性・配慮・希望する支援を可視化。生成AIの入力補助で文章化が苦手な方も負担なく作成でき、初対面の支援者とも即座に共通理解。</p><span class="tag">課題③ 本人主体の支援</span></div>
+      <div class="card"><span class="ico">🚨</span><h3>緊急時自動通知システム</h3><p>体調急変・災害・支援要請時に支援者・家族へ自動通知。通知ルールは本人が設定でき、過剰通知を避けつつ孤立を防ぐ。</p><span class="tag">課題③ 孤立防止</span></div>
+    </div>
+    <div style="margin-top:18px" class="card">
+      <span class="ico">♿</span><h3>フルアクセシビリティ対応（全機能横断）</h3>
+      <p>全画面を <b>WCAG 2.2 AA</b> に準拠して設計。音声読み上げ・やさしい日本語・ピクトグラム・十分なコントラスト比・色覚配慮・キーボード操作対応により、重度障がい者・知的障がい者を含むすべての当事者が自ら情報を扱える環境を実現します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section id="system">
+  <div class="wrap">
+    <div class="label en">ARCHITECTURE</div>
+    <h2 class="htitle">システム構成<span class="pt">。</span></h2>
+    <p class="intro">信頼性・安全性・拡張性に優れたAWS東京リージョン上に構築。IaC（Infrastructure as Code）とマネージドサービスを全面採用し、少人数でも持続可能な運用と低コストを両立します。</p>
+    <figure class="figure">
+      <img src="assets/architecture.png" alt="Willen Connect システム構成図（AWS東京リージョン）" />
+      <figcaption>図1　Willen Connect システム構成図（AWS東京リージョン ap-northeast-1）</figcaption>
+    </figure>
+    <div class="grid g4" style="margin-top:18px">
+      <div class="card"><span class="ico">🛡️</span><h3>配信・防御</h3><p>CloudFront＋WAF＋Cognitoで外部脅威を多層防御。</p></div>
+      <div class="card"><span class="ico">⚙️</span><h3>アプリ層</h3><p>ECS/EC2でマイクロサービス構成。段階的拡張が容易。</p></div>
+      <div class="card"><span class="ico">🗄️</span><h3>データ層</h3><p>RDS（Multi-AZ）で個人情報を堅牢管理。S3に暗号化保存。</p></div>
+      <div class="card"><span class="ico">📈</span><h3>運用・監視</h3><p>CloudWatch／GuardDuty／KMS／Backupで24時間安定運用。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="label en">SCHEDULE</div>
+    <h2 class="htitle">事業スケジュール<span class="pt">。</span></h2>
+    <p class="intro">令和8年9月の要件定義・ヒアリングを起点に、設計・開発・セキュリティ対応・試験運用を経て令和10年3月に完了。令和9年9月頃にベータ版を世田谷区で試験運用し、検証結果を反映して都内全域へ段階展開します。</p>
+    <figure class="figure">
+      <img src="assets/gantt.png" alt="事業実施スケジュール ガントチャート" />
+      <figcaption>図2　事業実施スケジュール（ガントチャート・全19ヶ月）</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget">
+  <div class="wrap">
+    <div class="label en">BUDGET</div>
+    <h2 class="htitle">事業費・資金計画<span class="pt">。</span></h2>
+    <p class="intro">総事業費は4,000,000円。うち3,000,000円（補助率75%）を共同募金配分金により申請し、残る1,000,000円を自己負担とします。</p>
+
+    <div class="grid g2" style="align-items:start">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>費目</th><th class="r">金額</th></tr></thead>
+          <tbody>
+            <tr><td>システム設計・要件定義</td><td class="r">600,000</td></tr>
+            <tr><td>UI/UX設計（アクセシビリティ）</td><td class="r">500,000</td></tr>
+            <tr><td>フロントエンド開発</td><td class="r">200,000</td></tr>
+            <tr><td>バックエンド・DB構築</td><td class="r">1,000,000</td></tr>
+            <tr><td>セキュリティ・プライバシー対応</td><td class="r">400,000</td></tr>
+            <tr><td>試験運用・ユーザビリティ検証</td><td class="r">300,000</td></tr>
+            <tr><td>運用基盤（AWS）初期費</td><td class="r">1,000,000</td></tr>
+            <tr class="total"><td>合計</td><td class="r">4,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th colspan="2">運用基盤費（AWS）1,000,000円の内訳</th></tr></thead>
+          <tbody>
+            <tr><td>A. 初期構築費（ネットワーク・IaC・セキュリティ初期設定等）</td><td class="r">420,000</td></tr>
+            <tr><td>B. 開発・検証環境 運用費（約30,000円 × 7ヶ月）</td><td class="r">210,000</td></tr>
+            <tr><td>C. 本番環境 運用費（約57,000円 × 6ヶ月）</td><td class="r">342,000</td></tr>
+            <tr><td>D. 予備費（為替変動・アクセス増対応）</td><td class="r">28,000</td></tr>
+            <tr class="total"><td>合計</td><td class="r">1,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 12px;color:var(--navy);font-size:19px">本番環境の月額運用費 内訳（約57,000円/月）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>AWSサービス</th><th class="r">月額</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>データベース（RDS PostgreSQL・Multi-AZ＋ストレージ）</td><td class="r">25,600</td><td>個人情報の冗長化管理</td></tr>
+          <tr><td>コンピューティング（ECS/EC2 ×2台）</td><td class="r">14,700</td><td>アプリ・API実行基盤</td></tr>
+          <tr><td>ロードバランサ（ALB）</td><td class="r">3,900</td><td>多重化・SSL終端</td></tr>
+          <tr><td>脅威検知・防御（WAF／GuardDuty）</td><td class="r">3,500</td><td>不正アクセス対策</td></tr>
+          <tr><td>監視・ログ（CloudWatch）</td><td class="r">2,300</td><td>24時間監視・アラート</td></tr>
+          <tr><td>CDN（CloudFront）</td><td class="r">2,000</td><td>高速・安定配信</td></tr>
+          <tr><td>データ転送</td><td class="r">1,500</td><td>外部通信</td></tr>
+          <tr><td>バックアップ／暗号鍵・認証／ストレージ／DNS 他</td><td class="r">3,500</td><td>Backup・KMS・Cognito・S3・Route 53</td></tr>
+          <tr class="total"><td>月額合計（概算）</td><td class="r">57,000</td><td>従量課金で利用増に対応</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">※ 単価はAWS東京リージョンの公開料金（令和8年初頭時点）に基づく概算で、1USD＝155円換算。実際の利用量・為替により変動します。<br>※ 開発工程は協力開発事業者の見積書（税込3,900,000円）を積算根拠とし、本事業費の開発関連費との差額は開発者コミュニティのプロボノ協働および自己負担で充当します。</p>
+  </div>
+</section>
+
+<!-- KPI -->
+<section id="kpi">
+  <div class="wrap">
+    <div class="label en">KPI</div>
+    <h2 class="htitle">成果指標<span class="pt">。</span></h2>
+    <p class="intro">事業の成果を客観的に把握するため、以下の指標を設定し、試験運用期間中に四半期ごとに測定して改善に反映します。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>指標</th><th class="c">初年度目標</th><th class="c">3年後目標</th></tr></thead>
+        <tbody>
+          <tr><td>登録利用者数</td><td class="c">500名</td><td class="c">3,000名</td></tr>
+          <tr><td>連携機関数（相談支援・社協・障がい者団体）</td><td class="c">10機関</td><td class="c">50機関</td></tr>
+          <tr><td>掲載地域資源情報数</td><td class="c">1,000件</td><td class="c">5,000件</td></tr>
+          <tr><td>ナビゲーションシート作成数</td><td class="c">300件</td><td class="c">2,000件</td></tr>
+          <tr><td>アクセシビリティ適合（WCAG 2.2 AA）</td><td class="c">全画面 100%</td><td class="c">維持・一部AAA</td></tr>
+          <tr><td>利用者満足度</td><td class="c">80%以上</td><td class="c">85%以上</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- EFFECT -->
+<section id="effect">
+  <div class="wrap">
+    <div class="label en">IMPACT</div>
+    <h2 class="htitle">期待される効果<span class="pt">。</span></h2>
+    <div style="max-width:880px">
+      <div class="eff"><div class="e-num">1</div><div><h4>当事者本人の自立生活の質的向上</h4><p>必要な福祉サービス・地域資源にワンストップでアクセスでき、本人主体の意思決定と社会参加が促進されます。</p></div></div>
+      <div class="eff"><div class="e-num">2</div><div><h4>家族・介助者の負担軽減</h4><p>情報収集・各種手続き・関係機関との連絡時間が大幅に削減され、ケアラーのバーンアウト防止につながります。</p></div></div>
+      <div class="eff"><div class="e-num">3</div><div><h4>支援者間連携の強化</h4><p>当事者の同意のもと安全に情報共有でき、支援の重複・抜け漏れが解消、「制度の狭間」に置かれる方を減らせます。</p></div></div>
+      <div class="eff"><div class="e-num">4</div><div><h4>本人主体の支援の実現</h4><p>ナビゲーションシートにより一人ひとりに応じた支援が可能となり、初対面の支援者とも共通理解を即座に形成できます。</p></div></div>
+      <div class="eff"><div class="e-num">5</div><div><h4>他地域・他団体への波及</h4><p>オープンな設計思想で構築し成果を公開。全国の障がい者支援団体・社協が応用可能なモデル事業を目指します。</p></div></div>
+      <div class="eff"><div class="e-num">6</div><div><h4>共同募金運動への還元</h4><p>成果は法人HP・プラットフォーム画面・報告会で共同募金配分金により実施された旨を明示し、寄付者の信頼に応えます。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORG CROSS-LINK BAND -->
+<section id="org">
+  <div class="wrap">
+    <div class="band">
+      <div class="b-txt">
+        <div class="label en">ABOUT THE ORGANIZATION</div>
+        <h3>運営法人：特定非営利活動法人 Willen</h3>
+        <p>「多くの人々や組織が、より多くのことを達成できるようにする」——技術者と市民・団体の双方にアプローチし、人中心の技術活用を実現するNPO法人です。DX支援・リテラシー教育・開発者コミュニティの3本柱で活動してきた知見を、本事業に注ぎます。</p>
+        <div class="b-stats">
+          <div><b>2019</b><span>年 活動開始</span></div>
+          <div><b>2022</b><span>年 法人認証</span></div>
+          <div><b>10+</b><span>名 スタッフ在籍</span></div>
+        </div>
+      </div>
+      <div>
+        <a class="btn btn-p" href="https://about-willen.netlify.app" target="_blank" rel="noopener">法人紹介サイトを見る ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>Willen Connect</h4>
+        <p style="font-size:13.5px;color:#a9c8dc;max-width:340px">障がい者向け自立生活支援プラットフォーム開発事業<br>令和8年度 共同募金 第一次全都配分（Ａ配分）申請事業</p>
+      </div>
+      <div class="f-links">
+        <h4>サイト内</h4>
+        <a href="#overview">事業の概要</a>
+        <a href="#features">4つの機能</a>
+        <a href="#budget">事業費・資金計画</a>
+        <a href="#effect">期待される効果</a>
+      </div>
+      <div class="f-links">
+        <h4>法人情報</h4>
+        <a href="https://about-willen.netlify.app" target="_blank" rel="noopener">法人紹介サイト ↗</a>
+        <a>所在地：東京都世田谷区等々力4-21-3</a>
+        <a>法人認証：2022年4月25日（東京都）</a>
+        <a>法人番号：3010405020969</a>
+      </div>
+    </div>
+    <div class="copy">© 2022 特定非営利活動法人 Willen　All Rights Reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>

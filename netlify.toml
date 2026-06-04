@@ -1,0 +1,17 @@
+# Netlify 設定 — Willen Connect 事業計画サイト
+# 静的サイトのため特別なビルドは不要です。
+[build]
+  publish = "."
+
+# セキュリティ/キャッシュ向けの推奨ヘッダー
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
